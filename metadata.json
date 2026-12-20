@@ -1,0 +1,6 @@
+{
+  "name": "covert",
+  "description": "Ứng dụng nền đen trắng đơn giản giúp chuyển đổi tệp MP4 sang MP3, MP4 sang GIF, PNG sang JPG, WEBP, WAV, M4A, BMP và PDF ngay trên thiết bị.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

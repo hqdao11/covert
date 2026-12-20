@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">covert</string>
+    <string name="tagline">Chuyển đổi tệp ngoại tuyến, tối giản và nhanh chóng.</string>
+
+    <!-- Navigation -->
+    <string name="nav_convert">Chuyển đổi</string>
+    <string name="nav_history">Lịch sử</string>
+    <string name="nav_settings">Cài đặt</string>
+
+    <!-- Home -->
+    <string name="pick_file_title">Chọn tệp để bắt đầu</string>
+    <string name="pick_file_subtitle">MP4, MOV, PNG, JPG, WEBP, GIF, M4A, WAV…</string>
+    <string name="pick_single_button">Chọn tệp</string>
+    <string name="pick_multi_button">Nhiều ảnh → GIF</string>
+    <string name="section_quick_presets">Chuyển đổi nhanh</string>
+    <string name="section_recent">Gần đây</string>
+    <string name="action_see_all">Xem tất cả</string>
+    <string name="privacy_badge">100% xử lý trên thiết bị</string>
+    <string name="format_sheet_title">Chọn định dạng muốn đổi</string>
+    <string name="format_sheet_subtitle">CÁC ĐỊNH DẠNG HỖ TRỢ</string>
+
+    <!-- Studio -->
+    <string name="studio_title">Thiết lập chuyển đổi</string>
+    <string name="target_format_label">Định dạng đầu ra</string>
+    <string name="options_label">Tùy chỉnh</string>
+    <string name="output_name_label">Tên tệp đầu ra</string>
+    <string name="convert_now">Chuyển đổi ngay</string>
+    <string name="converting_title">Đang xử lý…</string>
+    <string name="cancel_button">Hủy</string>
+    <string name="done_title">Hoàn tất</string>
+    <string name="save_to_device">Lưu vào máy</string>
+    <string name="saved_to_device">Đã lưu</string>
+    <string name="share_file">Chia sẻ</string>
+    <string name="open_file">Mở tệp</string>
+    <string name="convert_another">Chuyển tệp khác</string>
+    <string name="retry_button">Thử lại</string>
+    <string name="error_title">Không thể chuyển đổi</string>
+    <string name="change_file">Đổi tệp</string>
+
+    <!-- Options -->
+    <string name="opt_bitrate">Bitrate âm thanh</string>
+    <string name="opt_quality">Chất lượng ảnh</string>
+    <string name="opt_scale">Kích thước ảnh</string>
+    <string name="opt_bg_fill">Nền thay trong suốt</string>
+    <string name="opt_bg_white">Trắng</string>
+    <string name="opt_bg_black">Đen</string>
+    <string name="opt_grayscale">Lọc đen trắng</string>
+    <string name="opt_fps">Khung hình/giây (FPS)</string>
+    <string name="opt_width">Chiều rộng GIF</string>
+    <string name="opt_trim">Đoạn video cắt</string>
+    <string name="opt_loop">Lặp vô hạn</string>
+    <string name="opt_frame_time">Thời điểm lấy khung hình</string>
+    <string name="opt_pdf_page">Khổ trang PDF</string>
+    <string name="opt_pdf_fit">Vừa ảnh</string>
+    <string name="opt_pdf_a4">Khổ A4</string>
+    <string name="opt_frame_delay">Độ trễ mỗi ảnh</string>
+
+    <!-- History -->
+    <string name="history_title">Lịch sử chuyển đổi</string>
+    <string name="history_search_hint">Tìm tên tệp hoặc định dạng…</string>
+    <string name="history_empty_title">Chưa có tệp nào</string>
+    <string name="history_empty_subtitle">Các tệp bạn chuyển đổi sẽ hiển thị tại đây để mở lại hoặc chia sẻ nhanh.</string>
+    <string name="history_clear_all">Xóa tất cả</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_image">Ảnh</string>
+    <string name="filter_audio">Âm thanh</string>
+    <string name="confirm_delete_title">Xóa lịch sử?</string>
+    <string name="confirm_delete_message">Xóa mục này khỏi lịch sử và dọn tệp tạm tương ứng.</string>
+    <string name="confirm_clear_all_message">Thao tác này sẽ xóa toàn bộ danh sách lịch sử và tệp lưu tạm trong ứng dụng.</string>
+    <string name="confirm_button">Xóa</string>
+    <string name="dismiss_button">Đóng</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_appearance">Giao diện</string>
+    <string name="theme_system">Hệ thống</string>
+    <string name="theme_dark">Nền đen</string>
+    <string name="theme_light">Nền trắng</string>
+    <string name="settings_defaults">Mặc định chuyển đổi</string>
+    <string name="settings_auto_save">Tự động lưu vào bộ nhớ máy</string>
+    <string name="settings_auto_save_desc">Lưu thêm bản sao vào Downloads / Pictures / Music</string>
+    <string name="settings_storage">Bộ nhớ</string>
+    <string name="settings_clear_cache">Xóa tệp tạm</string>
+    <string name="settings_cache_cleared">Đã dọn sạch bộ nhớ tạm</string>
+    <string name="settings_about">Thông tin</string>
+    <string name="settings_offline_desc">Mọi quá trình chuyển đổi đều diễn ra trực tiếp trên thiết bị của bạn. Không có tệp nào được gửi lên máy chủ.</string>
+    <string name="cd_toggle_theme">Đổi nền đen trắng</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_play_audio">Phát âm thanh</string>
+    <string name="cd_pause_audio">Tạm dừng âm thanh</string>
+    <string name="cd_delete">Xóa</string>
+    <string name="cd_share">Chia sẻ</string>
+    <string name="cd_save">Lưu vào máy</string>
+    <string name="cd_empty_history">Minh họa lịch sử trống</string>
+    <string name="cd_preview">Xem trước tệp</string>
+    <string name="cd_clear_search">Xóa từ khóa</string>
+</resources>
