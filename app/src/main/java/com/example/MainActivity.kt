@@ -1,6 +1,8 @@
 package com.example
 
+import android.Manifest
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -70,6 +72,7 @@ import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.MonoConvertTheme
 import com.example.ui.theme.ThemeMode
 import com.example.util.FileUtils
+import com.example.util.QuickNotificationHelper
 import com.example.viewmodel.AppTab
 import com.example.viewmodel.MainViewModel
 
@@ -128,6 +131,27 @@ private fun MonoConvertApp(viewModel: MainViewModel) {
         val msg = snackbarMsg ?: return@LaunchedEffect
         snackbarHostState.showSnackbar(msg)
         viewModel.clearSnackbar()
+    }
+
+    LaunchedEffect(prefs.quickNotificationEnabled) {
+        if (prefs.quickNotificationEnabled && QuickNotificationHelper.hasNotificationPermission(context)) {
+            QuickNotificationHelper.showQuickLaunchNotification(context)
+        } else if (!prefs.quickNotificationEnabled) {
+            QuickNotificationHelper.cancelQuickLaunchNotification(context)
+        }
+    }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            viewModel.setQuickNotificationEnabled(true)
+            QuickNotificationHelper.showQuickLaunchNotification(context)
+            viewModel.showMessage("Đã ghim biểu tượng covert lên thanh thông báo")
+        } else {
+            viewModel.setQuickNotificationEnabled(false)
+            viewModel.showMessage("Cần cấp quyền thông báo để ghim lối tắt")
+        }
     }
 
     val singleFilePicker = rememberLauncherForActivityResult(
@@ -351,6 +375,26 @@ private fun MonoConvertApp(viewModel: MainViewModel) {
                                     onDefaultImageQualityChange = viewModel::setDefaultImageQuality,
                                     onDefaultMp3BitrateChange = viewModel::setDefaultMp3Bitrate,
                                     onAutoSaveChange = viewModel::setAutoSave,
+                                    onQuickNotificationChange = { enabled ->
+                                        if (!enabled) {
+                                            viewModel.setQuickNotificationEnabled(false)
+                                            QuickNotificationHelper.cancelQuickLaunchNotification(context)
+                                        } else if (QuickNotificationHelper.hasNotificationPermission(context)) {
+                                            viewModel.setQuickNotificationEnabled(true)
+                                            QuickNotificationHelper.showQuickLaunchNotification(context)
+                                            viewModel.showMessage("Đã ghim biểu tượng covert lên thanh thông báo")
+                                        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                        }
+                                    },
+                                    onAddQuickTile = {
+                                        val launched = QuickNotificationHelper.requestAddQuickTile(context) { msg ->
+                                            viewModel.showMessage(msg)
+                                        }
+                                        if (!launched) {
+                                            viewModel.showMessage("Vuốt thanh trạng thái, chọn Sửa và kéo ô covert vào để dùng nhanh")
+                                        }
+                                    },
                                     onClearCache = viewModel::clearTempCache
                                 )
                             }

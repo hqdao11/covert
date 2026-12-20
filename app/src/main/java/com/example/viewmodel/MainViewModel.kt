@@ -149,6 +149,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { prefsRepo.setAutoSave(enabled) }
     }
 
+    fun setQuickNotificationEnabled(enabled: Boolean) {
+        viewModelScope.launch { prefsRepo.setQuickNotificationEnabled(enabled) }
+    }
+
     fun setHistoryFilter(filter: HistoryFilter) {
         _historyFilter.value = filter
     }

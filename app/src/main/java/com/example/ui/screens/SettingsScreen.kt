@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.CleaningServices
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -51,6 +52,8 @@ fun SettingsScreen(
     onDefaultImageQualityChange: (Int) -> Unit,
     onDefaultMp3BitrateChange: (Int) -> Unit,
     onAutoSaveChange: (Boolean) -> Unit,
+    onQuickNotificationChange: (Boolean) -> Unit,
+    onAddQuickTile: () -> Unit,
     onClearCache: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -224,6 +227,88 @@ fun SettingsScreen(
                 }
             }
 
+            // Notification bar shortcuts
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    MonoSectionHeader(title = stringResource(R.string.settings_shortcut_section))
+                    HairlineCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(R.string.settings_pin_notification),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = stringResource(R.string.settings_pin_notification_desc),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Switch(
+                                    checked = prefs.quickNotificationEnabled,
+                                    onCheckedChange = onQuickNotificationChange,
+                                    colors = SwitchDefaults.colors(
+                                        checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                                        checkedTrackColor = MaterialTheme.colorScheme.primary,
+                                        uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        uncheckedBorderColor = MaterialTheme.colorScheme.outline
+                                    ),
+                                    modifier = Modifier.testTag("settings_pin_notif_switch")
+                                )
+                            }
+
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(R.string.settings_add_qs_tile),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = stringResource(R.string.settings_add_qs_tile_desc),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                MonoOutlinedButton(
+                                    text = stringResource(R.string.settings_add_qs_button),
+                                    onClick = onAddQuickTile,
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Add,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                    },
+                                    modifier = Modifier.testTag("settings_add_qs_tile_button")
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             // Storage
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -288,7 +373,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Phiên Bản 1.2.1 - by Hoàng Quang Đạo",
+                                text = "Phiên Bản 1.2.2 - by Hoàng Quang Đạo",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f)

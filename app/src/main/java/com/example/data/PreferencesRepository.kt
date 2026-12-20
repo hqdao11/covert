@@ -16,7 +16,8 @@ data class UserPreferences(
     val themeMode: ThemeMode = ThemeMode.DARK,
     val defaultImageQuality: Int = 100,
     val defaultMp3Bitrate: Int = 128,
-    val autoSaveToDevice: Boolean = true
+    val autoSaveToDevice: Boolean = true,
+    val quickNotificationEnabled: Boolean = false
 )
 
 class PreferencesRepository(private val context: Context) {
@@ -26,6 +27,7 @@ class PreferencesRepository(private val context: Context) {
         val DEFAULT_IMAGE_QUALITY = intPreferencesKey("default_image_quality")
         val DEFAULT_MP3_BITRATE = intPreferencesKey("default_mp3_bitrate")
         val AUTO_SAVE = booleanPreferencesKey("auto_save_to_device")
+        val QUICK_NOTIFICATION = booleanPreferencesKey("quick_notification_enabled")
     }
 
     val preferences: Flow<UserPreferences> = context.dataStore.data.map { prefs ->
@@ -35,7 +37,8 @@ class PreferencesRepository(private val context: Context) {
             themeMode = theme,
             defaultImageQuality = prefs[Keys.DEFAULT_IMAGE_QUALITY] ?: 100,
             defaultMp3Bitrate = prefs[Keys.DEFAULT_MP3_BITRATE] ?: 128,
-            autoSaveToDevice = prefs[Keys.AUTO_SAVE] ?: true
+            autoSaveToDevice = prefs[Keys.AUTO_SAVE] ?: true,
+            quickNotificationEnabled = prefs[Keys.QUICK_NOTIFICATION] ?: false
         )
     }
 
@@ -53,5 +56,9 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setAutoSave(enabled: Boolean) {
         context.dataStore.edit { it[Keys.AUTO_SAVE] = enabled }
+    }
+
+    suspend fun setQuickNotificationEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.QUICK_NOTIFICATION] = enabled }
     }
 }

@@ -87,6 +87,15 @@
     <string name="settings_cache_cleared">Đã dọn sạch bộ nhớ tạm</string>
     <string name="settings_about">Thông tin</string>
     <string name="settings_offline_desc">Mọi quá trình chuyển đổi đều diễn ra trực tiếp trên thiết bị của bạn. Không có tệp nào được gửi lên máy chủ.</string>
+    <string name="settings_shortcut_section">Lối tắt thanh thông báo</string>
+    <string name="settings_pin_notification">Ghim biểu tượng thông báo</string>
+    <string name="settings_pin_notification_desc">Giữ lối tắt mở nhanh covert ở thanh thông báo</string>
+    <string name="settings_add_qs_tile">Ô cài đặt nhanh</string>
+    <string name="settings_add_qs_tile_desc">Thêm nút mở nhanh covert khi vuốt thanh trạng thái</string>
+    <string name="settings_add_qs_button">Thêm</string>
+    <string name="notif_channel_name">Mở nhanh covert</string>
+    <string name="notif_channel_desc">Thông báo im lặng để mở ứng dụng nhanh từ thanh thông báo</string>
+    <string name="notif_quick_launch_text">Nhấn để mở nhanh covert</string>
     <string name="cd_toggle_theme">Đổi nền đen trắng</string>
     <string name="cd_back">Quay lại</string>
     <string name="cd_play_audio">Phát âm thanh</string>
