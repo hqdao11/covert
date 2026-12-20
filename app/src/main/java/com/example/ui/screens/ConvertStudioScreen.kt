@@ -42,6 +42,7 @@ import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,6 +57,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -119,6 +121,7 @@ fun ConvertStudioScreen(
     modifier: Modifier = Modifier
 ) {
     BackHandler { onBack() }
+    var showNameDialog by remember { mutableStateOf(false) }
 
     Box(
         modifier = modifier.fillMaxSize(),
@@ -223,43 +226,11 @@ fun ConvertStudioScreen(
                                 )
                             }
 
-                            // Output Filename
-                            item {
-                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    MonoSectionHeader(title = stringResource(R.string.output_name_label))
-                                    OutlinedTextField(
-                                        value = options.outputName,
-                                        onValueChange = { v -> onUpdateOptions { it.copy(outputName = v) } },
-                                        singleLine = true,
-                                        suffix = {
-                                            Text(
-                                                text = ".${targetFormat.extension}",
-                                                style = MaterialTheme.typography.labelMedium.copy(
-                                                    fontFamily = SansFont,
-                                                    fontWeight = FontWeight.Bold
-                                                ),
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        },
-                                        shape = RoundedCornerShape(12.dp),
-                                        colors = OutlinedTextFieldDefaults.colors(
-                                            focusedBorderColor = MaterialTheme.colorScheme.primary,
-                                            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                                        ),
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .testTag("output_name_input")
-                                    )
-                                }
-                            }
-
                             // Convert CTA
                             item {
                                 MonoPrimaryButton(
                                     text = "${stringResource(R.string.convert_now)}  →  ${targetFormat.label}",
-                                    onClick = onStartConvert,
+                                    onClick = { showNameDialog = true },
                                     modifier = Modifier.testTag("convert_now_button")
                                 )
                                 Spacer(modifier = Modifier.height(20.dp))
@@ -297,6 +268,79 @@ fun ConvertStudioScreen(
                 }
             }
         }
+    }
+
+    if (showNameDialog) {
+        AlertDialog(
+            onDismissRequest = { showNameDialog = false },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            title = {
+                Text(
+                    text = stringResource(R.string.dialog_output_name_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            },
+            text = {
+                OutlinedTextField(
+                    value = options.outputName,
+                    onValueChange = { v -> onUpdateOptions { it.copy(outputName = v) } },
+                    singleLine = true,
+                    placeholder = {
+                        Text(
+                            text = file.baseName,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
+                    suffix = {
+                        Text(
+                            text = ".${targetFormat.extension}",
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontFamily = SansFont,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("output_name_dialog_input")
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showNameDialog = false
+                        onStartConvert()
+                    },
+                    modifier = Modifier.testTag("output_name_dialog_confirm")
+                ) {
+                    Text(
+                        text = stringResource(R.string.dialog_start_convert),
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showNameDialog = false },
+                    modifier = Modifier.testTag("output_name_dialog_cancel")
+                ) {
+                    Text(
+                        text = stringResource(R.string.cancel_button),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        )
     }
 }
 

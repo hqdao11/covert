@@ -24,6 +24,8 @@
     <string name="target_format_label">Định dạng đầu ra</string>
     <string name="options_label">Tùy chỉnh</string>
     <string name="output_name_label">Tên tệp đầu ra</string>
+    <string name="dialog_output_name_title">Tên khi chuyển đổi</string>
+    <string name="dialog_start_convert">Bắt đầu</string>
     <string name="convert_now">Chuyển đổi ngay</string>
     <string name="converting_title">Đang xử lý…</string>
     <string name="cancel_button">Hủy</string>
