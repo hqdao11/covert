@@ -9,9 +9,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -234,7 +238,29 @@ private fun MonoConvertApp(viewModel: MainViewModel) {
                 Box(modifier = Modifier.weight(1f)) {
                     AnimatedContent(
                         targetState = Pair(currentTab, selectedFile != null),
-                        transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(140)) },
+                        transitionSpec = {
+                            val enteringStudio = !initialState.second && targetState.second && targetState.first == AppTab.CONVERT
+                            val leavingStudio = initialState.second && !targetState.second && initialState.first == AppTab.CONVERT
+                            when {
+                                enteringStudio -> {
+                                    (slideInHorizontally(
+                                        animationSpec = tween(260, easing = FastOutSlowInEasing),
+                                        initialOffsetX = { it / 5 }
+                                    ) + fadeIn(tween(220))) togetherWith fadeOut(tween(140))
+                                }
+                                leavingStudio -> {
+                                    fadeIn(tween(200)) togetherWith (slideOutHorizontally(
+                                        animationSpec = tween(240, easing = FastOutSlowInEasing),
+                                        targetOffsetX = { it / 5 }
+                                    ) + fadeOut(tween(180)))
+                                }
+                                else -> {
+                                    (fadeIn(tween(210, easing = FastOutSlowInEasing)) +
+                                        scaleIn(initialScale = 0.985f, animationSpec = tween(210))) togetherWith
+                                        fadeOut(tween(130))
+                                }
+                            }
+                        },
                         label = "main_content"
                     ) { (tab, hasFile) ->
                         when {

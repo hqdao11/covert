@@ -288,7 +288,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Phiên Bản 1.1 - by Hoàng Quang Đạo",
+                                text = "Phiên Bản 1.2.1 - by Hoàng Quang Đạo",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f)

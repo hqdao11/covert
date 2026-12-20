@@ -189,7 +189,8 @@ fun HomeScreen(
                 items(recentHistory.take(5), key = { "recent_${it.id}" }) { entry ->
                     RecentConversionRow(
                         item = entry,
-                        onClick = { onHistoryItemClick(entry) }
+                        onClick = { onHistoryItemClick(entry) },
+                        modifier = Modifier.animateItem()
                     )
                 }
             }
@@ -202,10 +203,11 @@ fun HomeScreen(
 @Composable
 private fun RecentConversionRow(
     item: ConversionHistoryEntity,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     HairlineCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         onClick = onClick
     ) {
         Row(

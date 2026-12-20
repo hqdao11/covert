@@ -235,7 +235,8 @@ fun HistoryScreen(
                             item = item,
                             onOpen = { onOpenItem(item) },
                             onShare = { onShareItem(item) },
-                            onDelete = { pendingDelete = item }
+                            onDelete = { pendingDelete = item },
+                            modifier = Modifier.animateItem()
                         )
                     }
                 }
@@ -301,11 +302,12 @@ private fun HistoryItemCard(
     item: ConversionHistoryEntity,
     onOpen: () -> Unit,
     onShare: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val delta = FileUtils.formatSizeDeltaPercent(item.sourceSizeBytes, item.outputSizeBytes)
     HairlineCard(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .testTag("history_item_${item.id}"),
         onClick = onOpen

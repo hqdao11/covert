@@ -4,9 +4,15 @@ import android.graphics.Bitmap
 import android.media.MediaPlayer
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -78,6 +84,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.example.R
 import com.example.model.BackgroundFill
 import com.example.model.ConversionOptions
@@ -169,7 +176,11 @@ fun ConvertStudioScreen(
 
             AnimatedContent(
                 targetState = conversionState,
-                transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(140)) },
+                transitionSpec = {
+                    (fadeIn(tween(220, easing = FastOutSlowInEasing)) +
+                        scaleIn(initialScale = 0.985f, animationSpec = tween(220))) togetherWith
+                        fadeOut(tween(140))
+                },
                 contentKey = { it::class },
                 label = "studio_state",
                 modifier = Modifier.weight(1f)
@@ -451,7 +462,14 @@ private fun ContextualOptionsCard(
         MonoSectionHeader(title = stringResource(R.string.options_label))
         HairlineCard(modifier = Modifier.fillMaxWidth()) {
             Column(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier
+                    .animateContentSize(
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioNoBouncy,
+                            stiffness = Spring.StiffnessMediumLow
+                        )
+                    )
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 // Audio Bitrate
@@ -796,7 +814,15 @@ private fun ConvertingProgressView(
     statusMessage: String,
     onCancel: () -> Unit
 ) {
-    val pct = (progress * 100f).toInt().coerceIn(0, 100)
+    val smoothProgress by animateFloatAsState(
+        targetValue = progress.coerceIn(0f, 1f),
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = Spring.StiffnessLow
+        ),
+        label = "convert_progress"
+    )
+    val pct = (smoothProgress * 100f).toInt().coerceIn(0, 100)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -816,7 +842,7 @@ private fun ConvertingProgressView(
         )
         Spacer(modifier = Modifier.height(16.dp))
         LinearProgressIndicator(
-            progress = { progress.coerceIn(0f, 1f) },
+            progress = { smoothProgress },
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.outline,
             strokeCap = StrokeCap.Round,
@@ -957,7 +983,10 @@ private fun ConversionSuccessView(
             item {
                 HairlineCard(modifier = Modifier.fillMaxWidth()) {
                     AsyncImage(
-                        model = File(result.outputPath),
+                        model = ImageRequest.Builder(context)
+                            .data(File(result.outputPath))
+                            .crossfade(true)
+                            .build(),
                         contentDescription = stringResource(R.string.cd_preview),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier
@@ -1053,19 +1082,22 @@ private fun ConversionSuccessView(
 @Composable
 private fun InlineAudioPreviewCard(filePath: String) {
     var isPlaying by remember { mutableStateOf(false) }
-    val player = remember(filePath) {
-        MediaPlayer().apply {
-            runCatching {
-                setDataSource(filePath)
-                prepare()
-            }
-        }
-    }
+    var isPrepared by remember { mutableStateOf(false) }
+    var durationMs by remember { mutableStateOf(0L) }
+    val player = remember(filePath) { MediaPlayer() }
 
-    DisposableEffect(player) {
+    DisposableEffect(player, filePath) {
+        player.setOnPreparedListener { mp ->
+            isPrepared = true
+            durationMs = runCatching { mp.duration.toLong() }.getOrDefault(0L)
+        }
         player.setOnCompletionListener { isPlaying = false }
+        runCatching {
+            player.setDataSource(filePath)
+            player.prepareAsync()
+        }
         onDispose {
-            runCatching { player.stop() }
+            runCatching { if (player.isPlaying) player.stop() }
             runCatching { player.release() }
         }
     }
@@ -1079,6 +1111,7 @@ private fun InlineAudioPreviewCard(filePath: String) {
         ) {
             Surface(
                 onClick = {
+                    if (!isPrepared) return@Surface
                     if (isPlaying) {
                         runCatching { player.pause() }
                         isPlaying = false
@@ -1087,6 +1120,7 @@ private fun InlineAudioPreviewCard(filePath: String) {
                         isPlaying = true
                     }
                 },
+                enabled = isPrepared,
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
@@ -1107,13 +1141,16 @@ private fun InlineAudioPreviewCard(filePath: String) {
             Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (isPlaying) "Đang phát thử…" else "Nghe thử âm thanh",
+                    text = when {
+                        !isPrepared -> "Đang tải bản nghe thử…"
+                        isPlaying -> "Đang phát thử…"
+                        else -> "Nghe thử âm thanh"
+                    },
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                val dur = runCatching { player.duration.toLong() }.getOrDefault(0L)
                 Text(
-                    text = FileUtils.formatDuration(dur),
+                    text = if (isPrepared) FileUtils.formatDuration(durationMs) else "--:--",
                     style = MaterialTheme.typography.labelSmall.copy(fontFamily = SansFont),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

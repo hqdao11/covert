@@ -226,6 +226,7 @@ object AudioMediaConverter {
             } else 256 * 1024
             val buffer = ByteBuffer.allocateDirect(bufSize)
             val info = MediaCodec.BufferInfo()
+            var lastProgressEmit = 0L
 
             while (true) {
                 coroutineContext.ensureActive()
@@ -237,8 +238,12 @@ object AudioMediaConverter {
                     MediaCodec.BUFFER_FLAG_KEY_FRAME
                 } else 0
                 muxer.writeSampleData(muxTrack, buffer, info)
-                val p = (info.presentationTimeUs.toFloat() / durationUs.toFloat()).coerceIn(0f, 0.98f)
-                onProgress(p, "Đang trích xuất AAC nhanh…")
+                val now = System.currentTimeMillis()
+                if (now - lastProgressEmit >= 60L) {
+                    val p = (info.presentationTimeUs.toFloat() / durationUs.toFloat()).coerceIn(0f, 0.98f)
+                    onProgress(p, "Đang trích xuất AAC nhanh…")
+                    lastProgressEmit = now
+                }
                 extractor.advance()
             }
             onProgress(1.0f, "Hoàn tất")
